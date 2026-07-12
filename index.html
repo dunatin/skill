@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSphere - Student Career Operating System</title>
+  <meta name="description" content="Redefining student career preparation with AI Digital Twins, Coding challenges, LMS, Job networks, and Mentor connections.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== LANDING GATEWAY ==================== -->
+  <div id="landing-gate" class="landing-gate">
+    <h1 class="hero-logo"><span class="gradient-text">SkillSphere</span></h1>
+    <p class="hero-tagline">Build Skills. Build Connections. Build Your Career. The complete Student Career Operating System.</p>
+    
+    <h2 style="margin-bottom: 25px; font-family: var(--font-display);">Select Your Role to Access</h2>
+    <div class="role-selector-grid">
+      <!-- Student Option -->
+      <div class="glass-panel role-card" onclick="enterApp('STUDENT')">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+        </svg>
+        <h3>Student Portal</h3>
+        <p style="font-size: 0.85rem; color: hsl(var(--text-muted));">Manage profiles, track AI career roadmaps, complete coding challenges, and connect with companies.</p>
+      </div>
+
+      <!-- Recruiter Option -->
+      <div class="glass-panel role-card" onclick="enterApp('RECRUITER')">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <h3>Recruiter Portal</h3>
+        <p style="font-size: 0.85rem; color: hsl(var(--text-muted));">Discover top students, review ATS matched scores, verify programming badges, and hire interns.</p>
+      </div>
+
+      <!-- Mentor Option -->
+      <div class="glass-panel role-card" onclick="enterApp('MENTOR')">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <h3>Mentor Hub</h3>
+        <p style="font-size: 0.85rem; color: hsl(var(--text-muted));">Share professional expertise, accept student mock interviews, and review roadmap goals.</p>
+      </div>
+    </div>
+    
+    <p style="color: hsl(var(--text-muted)); font-size: 0.85rem;">Designed for university career offices and student networks.</p>
+  </div>
+
+  <!-- ==================== MAIN CORE APP WINDOW ==================== -->
+  <div id="app-container" class="app-container" style="display: none;">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-logo" onclick="changeView('home')">
+          <span class="gradient-text">SkillSphere</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" onclick="changeView('home')" id="nav-home">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span>Company Feed</span>
+          </a>
+          <a class="nav-item" onclick="changeView('gps')" id="nav-gps">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            <span>Career GPS</span>
+          </a>
+          <a class="nav-item" onclick="changeView('lms')" id="nav-lms">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+            <span>DSA & LMS</span>
+          </a>
+          <a class="nav-item" onclick="changeView('jobs')" id="nav-jobs">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Jobs Portal</span>
+          </a>
+          <a class="nav-item" onclick="changeView('mentors')" id="nav-mentors">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Mentor Hub</span>
+          </a>
+          <a class="nav-item" onclick="changeView('resume')" id="nav-resume">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>AI Resume</span>
+          </a>
+          <a class="nav-item" onclick="changeView('recruiter')" id="nav-recruiter" style="display:none;">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Recruiter Console</span>
+          </a>
+        </nav>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn btn-secondary" onclick="exitToGate()" style="width:100%;">
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WRAPPER (TOP BAR + DYNAMIC VIEWS) -->
+    <main class="main-wrapper">
+      
+      <!-- TOP BAR -->
+      <div class="top-bar">
+        <div class="search-box">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="stroke: hsl(var(--text-muted));">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" placeholder="Search skills, companies, roadmaps...">
+        </div>
+
+        <div class="top-bar-actions">
+          <div class="streak-fire">
+            🔥 <span id="streak-count">4</span> Day Streak
+          </div>
+          <div class="xp-indicator">
+            ⭐ <span class="xp-text" id="level-display">Level 2</span>
+            <span style="font-size:0.8rem; color:hsl(var(--text-muted))" id="xp-text-detail">(320 / 500 XP)</span>
+          </div>
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="Avatar" class="user-avatar" id="app-user-avatar">
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 1: HOME FEED (LinkedIn style) ==================== -->
+      <div id="view-home" class="app-view active">
+        <div class="feed-layout">
+          
+          <!-- Mid Feed Posts -->
+          <div class="feed-column">
+            <!-- Create Post -->
+            <div class="glass-panel create-post-card">
+              <div class="post-input-wrapper">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100" alt="User Profile" class="user-avatar" style="width:40px; height:40px;">
+                <textarea id="feed-post-text" placeholder="Share a coding milestone, project launch, or career insight..."></textarea>
+              </div>
+              <div class="post-actions">
+                <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 0.85rem;">📁 Add Image</button>
+                <button class="btn btn-primary" onclick="submitFeedPost()" style="padding: 8px 16px; font-size: 0.9rem;">Share Update</button>
+              </div>
+            </div>
+
+            <!-- Posts List -->
+            <div id="feed-posts-container" style="display:flex; flex-direction:column; gap:18px;">
+              <!-- Dynamic post content injected here -->
+            </div>
+          </div>
+
+          <!-- Right Sidebar (Following / LeetCode Stats) -->
+          <div class="widgets-column">
+            
+            <!-- Follow Companies Widget -->
+            <div class="glass-panel widget-card">
+              <h3 class="widget-title">Target Companies to Follow</h3>
+              <div class="companies-list" id="company-follow-widget-list">
+                <!-- Companies rows injected here -->
+              </div>
+            </div>
+
+            <!-- Leaderboard Widget -->
+            <div class="glass-panel widget-card">
+              <h3 class="widget-title">Top Coding Challengers</h3>
+              <div id="leaderboard-container">
+                <!-- Leaderboards injected here -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 2: CAREER GPS (Digital Career Twin) ==================== -->
+      <div id="view-gps" class="app-view">
+        <div class="twin-layout">
+          
+          <!-- Career GPS Path -->
+          <div class="glass-panel gps-map-container">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+              <h2 style="font-family: var(--font-display);">Career GPS</h2>
+              <div class="badge badge-violet">AI Sync Active</div>
+            </div>
+            
+            <div style="margin-bottom: 25px;">
+              <label style="font-size:0.8rem; color:hsl(var(--text-muted)); display:block; margin-bottom:5px;">Your Selected Target Career Goal</label>
+              <select id="gps-target-role" onchange="updateGPSRoadmap()" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 10px; border-radius: var(--radius-sm); color:#fff; width: 100%; font-family: var(--font-display); outline:none;">
+                <option value="frontend">Staff Frontend Architect (Target: $140,000+)</option>
+                <option value="ai">AI Systems Engineer (Target: $165,000+)</option>
+                <option value="fullstack">Senior Full-Stack Engineer (Target: $130,000+)</option>
+              </select>
+            </div>
+
+            <div class="gps-path" id="gps-path-nodes">
+              <!-- GPS nodes injected dynamically -->
+            </div>
+          </div>
+
+          <!-- AI Career Coach Chat -->
+          <div class="glass-panel ai-copilot-card">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px;">
+              <div style="width:12px; height:12px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></div>
+              <h3>AI Digital Career Twin</h3>
+            </div>
+            <div class="chat-window" id="ai-chat-window">
+              <div class="chat-bubble ai">
+                Hello! I am your Digital Career Twin. I've analyzed your current skills, GPA, and GitHub repositories. 
+                What career milestone would you like to discuss next? You can ask me to perform a "Skill Gap Analysis" or "Verify Badges".
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" id="ai-chat-input" placeholder="Type a message or click suggestion below..." onkeydown="if(event.key === 'Enter') sendAIChatMessage()">
+              <button class="btn btn-primary" onclick="sendAIChatMessage()" style="padding: 10px 15px;">Send</button>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <button class="btn btn-secondary" onclick="triggerQuickAISuggestion('What are my missing skills for this target role?')" style="padding: 6px 12px; font-size: 0.75rem;">Gap Analysis</button>
+              <button class="btn btn-secondary" onclick="triggerQuickAISuggestion('Suggest a project to fill my WebGL skill gap.')" style="padding: 6px 12px; font-size: 0.75rem;">Suggest Projects</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 3: DSA & LMS PLATFORM ==================== -->
+      <div id="view-lms" class="app-view">
+        <div class="lms-layout">
+          
+          <!-- LeetCode Code Sandbox -->
+          <div class="glass-panel coding-editor-card">
+            <div class="editor-header">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="badge badge-emerald">Daily Problem</span>
+                <h3 id="dsa-title">Reverse Linked List (LeetCode 206)</h3>
+              </div>
+              <select style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:4px 8px; border-radius:var(--radius-sm); font-size:0.8rem; outline:none;">
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+              </select>
+            </div>
+            <p style="font-size:0.85rem; color:hsl(var(--text-muted))" id="dsa-desc">
+              Given the head of a singly linked list, reverse the list, and return its reversed head.
+            </p>
+            <textarea class="code-textarea" id="code-sandbox-editor">
+function reverseList(head) {
+    // Write your code here to reverse the list
+    let prev = null;
+    let curr = head;
+    
+    // TODO: loop and swap pointers
+    
+    return prev;
+}
+            </textarea>
+            
+            <div style="display:flex; justify-content:space-between;">
+              <button class="btn btn-secondary" onclick="requestAICodeReview()" style="padding: 8px 16px; font-size: 0.85rem;">🤖 AI Code Review</button>
+              <div style="display:flex; gap:10px;">
+                <button class="btn btn-ghost" onclick="resetSandboxCode()" style="padding: 8px 16px; font-size: 0.85rem;">Reset</button>
+                <button class="btn btn-primary" onclick="runSandboxCode()" style="padding: 8px 20px; font-size: 0.85rem;">Run Tests</button>
+              </div>
+            </div>
+
+            <div class="terminal-panel" id="terminal-output">
+              > Click Run Tests to compile the editor content...
+            </div>
+          </div>
+
+          <!-- LMS Courses Card -->
+          <div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; gap:20px;">
+            <h2 style="font-family: var(--font-display);">Your Learning Courses</h2>
+            <div class="course-grid" id="course-cards-container">
+              <!-- Course cards injected here -->
+            </div>
+            
+            <!-- Streak Indicator -->
+            <div class="glass-panel" style="padding:15px; background:rgba(255,255,255,0.02);">
+              <h4 style="margin-bottom:8px;">Learning Streaks & Badges</h4>
+              <div style="display:flex; gap:10px;">
+                <div style="background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.25); color:#f59e0b; padding:6px 12px; border-radius:15px; font-size:0.75rem; font-weight:700;">DSA Master</div>
+                <div style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.25); color:#34d399; padding:6px 12px; border-radius:15px; font-size:0.75rem; font-weight:700;">React Expert</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 4: JOB PORTAL ==================== -->
+      <div id="view-jobs" class="app-view">
+        <div class="job-portal-layout">
+          
+          <!-- Job Openings List -->
+          <div>
+            <h2 style="font-family: var(--font-display); margin-bottom: 20px;">Internship & Job Listings</h2>
+            <div class="jobs-list" id="jobs-cards-container">
+              <!-- Job items injected here -->
+            </div>
+          </div>
+
+          <!-- Companies Directory -->
+          <div>
+            <h2 style="font-family: var(--font-display); margin-bottom: 20px;">Featured Companies</h2>
+            <div style="display:flex; flex-direction:column; gap:15px;" id="companies-directory-container">
+              <!-- Detailed company catalog items injected here -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 5: MENTOR HUB ==================== -->
+      <div id="view-mentors" class="app-view">
+        <h2 style="font-family: var(--font-display); margin-bottom: 8px;">Book 1-on-1 Sessions</h2>
+        <p style="color: hsl(var(--text-muted)); margin-bottom: 20px; font-size:0.9rem;">Schedule calls with certified industry mentors to receive resume reviews, coding guidance, or mock placement evaluations.</p>
+        
+        <div class="mentor-grid" id="mentors-grid-container">
+          <!-- Mentor cards injected here -->
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 6: AI RESUME BUILDER ==================== -->
+      <div id="view-resume" class="app-view">
+        <div class="resume-layout">
+          
+          <!-- Details Form -->
+          <div class="glass-panel resume-form">
+            <h2 style="font-family: var(--font-display); margin-bottom: 10px;">Input Profile Parameters</h2>
+            <p style="font-size:0.85rem; color:hsl(var(--text-muted)); margin-bottom:15px;">Modify experience levels and certifications to test how your resume score changes inside recruiters ATS tracking tools.</p>
+            
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="resume-input-name" value="Alex Rivera" oninput="updateResumeScore()">
+            </div>
+            <div class="form-group">
+              <label>Headline</label>
+              <input type="text" id="resume-input-headline" value="Computer Science Student | Budding Full-Stack Engineer" oninput="updateResumeScore()">
+            </div>
+            <div class="form-group">
+              <label>Professional Projects (Comma separated)</label>
+              <textarea id="resume-input-projects" rows="2" oninput="updateResumeScore()">E-Commerce Platform with microservices, Custom compiler in Go, Collaborative editor in React</textarea>
+            </div>
+            <div class="form-group">
+              <label>Academic CGPA</label>
+              <input type="number" step="0.1" id="resume-input-cgpa" value="8.9" oninput="updateResumeScore()">
+            </div>
+            <div class="form-group">
+              <label>Key Skills (Comma separated)</label>
+              <input type="text" id="resume-input-skills" value="React, Node.js, Python, PostgreSQL, Docker" oninput="updateResumeScore()">
+            </div>
+          </div>
+
+          <!-- ATS Score Dashboard -->
+          <div class="glass-panel score-circle-container">
+            <div class="score-circle" id="resume-ats-score-circle">85%</div>
+            <h3 style="margin-bottom:8px; font-family: var(--font-display);">ATS Rating Score</h3>
+            <p style="font-size:0.85rem; color:hsl(var(--text-muted)); max-width: 320px; margin-bottom: 25px;">This score indicates the readability of your resume for candidate filters. Add missing skills to improve rating.</p>
+            
+            <div class="glass-panel" style="padding:15px; width: 100%; text-align: left; background: rgba(255, 255, 255, 0.02);">
+              <h4 style="margin-bottom:10px;">Recommended Skill Additions</h4>
+              <ul style="padding-left: 20px; font-size: 0.85rem; display:flex; flex-direction:column; gap:6px; color:hsl(var(--text-muted));" id="ats-recommendations-list">
+                <!-- Recommended keywords list injected here -->
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 7: RECRUITER CONSOLE ==================== -->
+      <div id="view-recruiter" class="app-view">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 25px;">
+          <div>
+            <h2 style="font-family: var(--font-display);">Recruiter Pipeline & Discovery</h2>
+            <p style="color: hsl(var(--text-muted)); font-size: 0.9rem;">Find candidates matching your open job requirements based on verified coding stats and digital twin indicators.</p>
+          </div>
+          <div class="badge badge-blue">Recruiter Access Mode</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 280px 1fr; gap: 30px;">
+          <!-- Filter Panel -->
+          <div class="glass-panel" style="padding:20px; display:flex; flex-direction:column; gap:15px; height:fit-content;">
+            <h3 style="font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px;">Search Filters</h3>
+            <div class="form-group">
+              <label>Minimum CGPA</label>
+              <select style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:8px; border-radius:var(--radius-sm); outline:none;" id="recruiter-filter-cgpa" onchange="runRecruiterFilter()">
+                <option value="0">Any GPA</option>
+                <option value="8.0">8.0+ CGPA</option>
+                <option value="9.0">9.0+ CGPA</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Verified Skill Badges</label>
+              <select style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:8px; border-radius:var(--radius-sm); outline:none;" id="recruiter-filter-badge" onchange="runRecruiterFilter()">
+                <option value="any">Any Badge</option>
+                <option value="dsa-master">DSA Master Only</option>
+                <option value="react-expert">React Expert Only</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Candidates List -->
+          <div style="display:flex; flex-direction:column; gap:18px;" id="recruiter-candidates-container">
+            <!-- Candidate cards injected here -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ==================== CALENDLY BOOKING DIALOG ==================== -->
+  <div class="booking-modal" id="booking-modal-panel">
+    <div class="glass-panel modal-content">
+      <h3 style="font-family: var(--font-display); margin-bottom: 10px;" id="booking-modal-title">Book Session</h3>
+      <p style="font-size:0.85rem; color:hsl(var(--text-muted));" id="booking-modal-desc">Select an available 30-minute block for your coaching slot.</p>
+      
+      <div class="slot-grid">
+        <div class="time-slot" onclick="selectTimeSlot(this)">10:00 AM</div>
+        <div class="time-slot" onclick="selectTimeSlot(this)">11:30 AM</div>
+        <div class="time-slot" onclick="selectTimeSlot(this)">02:00 PM</div>
+        <div class="time-slot" onclick="selectTimeSlot(this)">04:30 PM</div>
+        <div class="time-slot" onclick="selectTimeSlot(this)">06:00 PM</div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+        <button class="btn btn-secondary" onclick="closeBookingModal()" style="padding: 8px 16px; font-size: 0.85rem;">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmSessionBooking()" style="padding: 8px 20px; font-size: 0.85rem;">Book Slot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FRONTEND APPLICATION STATE SCRIPTS ==================== -->
+  <script src="script.js"></script>
+</body>
+</html>
